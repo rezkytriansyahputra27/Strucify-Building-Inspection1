@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structify | Building Inspection</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<body>
+    
+<div id="report" style="display:none; padding:40px; font-family:Poppins, sans-serif;">
+
+    <!-- HEADER -->
+    <h1 style="text-align:center;">STRUCTIFY ENGINEERING REPORT</h1>
+    <hr>
+
+    <p><strong>Date:</strong> <span id="reportDate"></span></p>
+
+    <h3>Building Inspection Summary</h3>
+
+    <table border="1" cellspacing="0" cellpadding="10" width="100%">
+        <tr>
+            <th>Parameter</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Building Age</td>
+            <td id="rAge"></td>
+        </tr>
+        <tr>
+            <td>Crack Level</td>
+            <td id="rCrack"></td>
+        </tr>
+        <tr>
+            <td>Moisture Level</td>
+            <td id="rMoisture"></td>
+        </tr>
+        <tr>
+            <td><strong>Total Score</strong></td>
+            <td id="rScore"></td>
+        </tr>
+    </table>
+
+    <h3>Assessment Result</h3>
+    <p><strong>Status:</strong> <span id="rStatus"></span></p>
+    <p><strong>Risk Level:</strong> <span id="rRisk"></span></p>
+
+    <h3>Technical Recommendation</h3>
+    <p id="rRecommendation"></p>
+
+    <br><br>
+    <p><strong>Inspector Signature</strong></p>
+    <br><br>
+    <p>___________________________</p>
+
+</div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="img/struk.png" alt="Structify Logo">
+                <h1>Structify</h1>
+            </div>
+            <nav class="nav">
+                <a href="#">Home</a>
+                <a href="#">Analysis</a>
+                <a href="#">Report</a>
+                <a href="#">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="container">
+            <h2>Smart Building Inspection System</h2>
+            <p>Analyze your building condition based on structural age, cracks, and moisture level.</p>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+
+        <!-- INPUT SECTION -->
+        <section class="input-section container">
+            <h3>Building Data Input</h3>
+
+            <form id="inspectionForm">
+
+                <div class="form-group">
+                    <label>Building Age (Years)</label>
+                    <input type="number" id="age" placeholder="Enter building age">
+                </div>
+
+                <div class="form-group">
+                    <label>Crack Level</label>
+                    <select id="crack">
+                        <option value="">Select condition</option>
+                        <option value="low">Low (Hairline cracks)</option>
+                        <option value="medium">Medium (Visible cracks)</option>
+                        <option value="high">High (Severe cracks)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Moisture Level</label>
+                    <select id="moisture">
+                        <option value="">Select condition</option>
+                        <option value="dry">Dry</option>
+                        <option value="normal">Normal</option>
+                        <option value="wet">Wet / Damp</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Analyze Building</button>
+            </form>
+        </section>
+
+        <!-- RESULT SECTION -->
+        <section class="result-section container">
+            <h3>Analysis Result</h3>
+
+            <div class="result-card">
+                <p><strong>Condition Status:</strong> <span id="status">-</span></p>
+                <p><strong>Risk Level:</strong> <span id="risk">-</span></p>
+                <p><strong>Recommendation:</strong> <span id="recommendation">-</span></p>
+            </div>
+        </section>
+        <button onclick="generatePDF()" class="btn" style="margin-top:20px;">
+    Download Inspection Report (PDF)
+</button>
+        
+        <!-- ===== DASHBOARD SECTION ===== -->
+<section class="dashboard container">
+    <h3>Inspection Dashboard</h3>
+
+    <!-- INDICATORS -->
+    <div class="indicators">
+
+        <div class="indicator">
+            <p>Structural Age</p>
+            <div class="bar">
+                <div id="ageBar"></div>
+            </div>
+        </div>
+
+        <div class="indicator">
+            <p>Crack Severity</p>
+            <div class="bar">
+                <div id="crackBar"></div>
+            </div>
+        </div>
+
+        <div class="indicator">
+            <p>Moisture Level</p>
+            <div class="bar">
+                <div id="moistureBar"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== GAUGE ===== -->
+<div class="gauge-container">
+    <h4>Condition Gauge</h4>
+
+    <div class="gauge">
+        <div class="gauge-body">
+            <div class="gauge-fill" id="gaugeFill"></div>
+            <div class="gauge-cover">
+                <span id="gaugeText">0</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- SCORE GAUGE -->
+    <div class="score-box">
+        <h4>Building Score</h4>
+        <div id="scoreValue">0</div>
+    </div>
+</section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Structify. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>
